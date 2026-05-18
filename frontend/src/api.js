@@ -1,12 +1,24 @@
-const API_BASE_URL = "http://localhost:5001/api";
+const API_BASE_URL = "/api";
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = reader.result.split(",")[1];
+      resolve({ mimeType: file.type, base64Data: result });
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
 
 export async function uploadInvoice(file) {
-  const formData = new FormData();
-  formData.append("invoice", file);
+  const { mimeType, base64Data } = await fileToBase64(file);
 
   const response = await fetch(`${API_BASE_URL}/expenses/upload`, {
     method: "POST",
-    body: formData,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ mimeType, base64Data }),
   });
 
   if (!response.ok) {

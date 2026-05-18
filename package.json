@@ -1,0 +1,14 @@
+{
+  "name": "ai_todo_root",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "20.x"
+  },
+  "dependencies": {
+    "mongoose": "^8.6.1",
+    "@google/genai": "^1.8.0",
+    "dotenv": "^16.4.5"
+  }
+}
